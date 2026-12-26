@@ -16,6 +16,10 @@ management:
 spring:
   application:
     name: memberships-task
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
   datasource:
     hikari:
       connection-timeout: 1000

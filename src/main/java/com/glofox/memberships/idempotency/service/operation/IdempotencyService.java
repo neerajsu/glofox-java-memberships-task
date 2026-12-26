@@ -64,6 +64,7 @@ public class IdempotencyService {
             store.fail(key, failure.getStatus(), failure.getCode(), failure.getMessage());
             return;
         }
+        // TODO: Retry is unnecessary for the current caller: terminal saga failure already commits the idempotency failure atomically; preserve transaction handling if refactored. --Neeraj
         optimisticLockRetryPolicy.execute(() -> {
             store.fail(key, failure.getStatus(), failure.getCode(), failure.getMessage());
             return null;
@@ -75,6 +76,7 @@ public class IdempotencyService {
             store.failIfInProgress(key, failure.getStatus(), failure.getCode(), failure.getMessage());
             return;
         }
+        // TODO: Standalone retry is unused: all current callers run inside a transaction and return above; outer operations own retries. --Neeraj
         optimisticLockRetryPolicy.execute(() -> {
             store.failIfInProgress(key, failure.getStatus(), failure.getCode(), failure.getMessage());
             return null;

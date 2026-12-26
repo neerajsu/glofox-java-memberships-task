@@ -132,6 +132,7 @@ public class PurchaseSagaRecoveryService {
 
     private void recoverReservedResources(PurchaseSaga saga) {
         var existingAttempt = attempts.findOptionalByPurchaseAttemptId(saga.getId());
+        // TODO: This is unnecessary logic - remove - neeraj
         if (existingAttempt.isPresent()) {
             // The attempt and PAYMENT_PENDING transition are committed atomically. If a legacy or
             // inconsistent record has the attempt but not the state transition, preserve it and reconcile.
@@ -149,6 +150,7 @@ public class PurchaseSagaRecoveryService {
 
     private void reconcile(PurchaseSaga saga) {
         PaymentAttempt attempt = attempts.findOptionalByPurchaseAttemptId(saga.getId()).orElse(null);
+        // TODO: This is an invalid scenario - Remove - Neeraj
         if (attempt == null) {
             log.error("event={} correlationId={} operationId={} sagaStatus={} issue=payment_attempt_missing",
                     SAGA_RECOVERY_FAILED, saga.getCorrelationId(), saga.getId(), saga.getStatus());
@@ -184,6 +186,7 @@ public class PurchaseSagaRecoveryService {
             return;
         }
 
+        //PAYMENT_PENDING and PAYMENT_UNKNOWN Scenario executes here - Neeraj
         PaymentAttempt currentAttempt = attempts.startAttempt(saga.getId());
         log.info("event={} correlationId={} operationId={} paymentAttemptId={} attemptNumber={} source=recovery",
                 PAYMENT_ATTEMPT_STARTED, saga.getCorrelationId(), saga.getId(), currentAttempt.getId(),

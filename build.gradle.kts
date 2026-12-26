@@ -29,6 +29,7 @@ dependencies {
 	implementation("net.javacrumbs.shedlock:shedlock-spring:$shedLockVersion")
 	implementation("net.javacrumbs.shedlock:shedlock-provider-jdbc-template:$shedLockVersion")
 	runtimeOnly("com.h2database:h2")
+	runtimeOnly("org.springframework.boot:spring-boot-h2console")
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")

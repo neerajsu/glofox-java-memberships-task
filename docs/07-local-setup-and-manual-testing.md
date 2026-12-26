@@ -54,7 +54,16 @@ Windows equivalent:
 
 Default (no demo/admin harness): `./gradlew bootRun`. Environment-based alternative for local: `SPRING_PROFILES_ACTIVE=local ./gradlew bootRun` on a POSIX shell. No additional environment variables are mandatory.
 
-Base URL is `http://localhost:8080`. Look for successful application startup and `event=application.seed.plans.completed`; use the collection's **Overall Health** request to confirm `UP`, then **Read Harness Settings** to confirm the local profile. H2/schema/seed rows initialize automatically. No H2 web console is configured.
+Base URL is `http://localhost:8080`. Look for successful application startup and `event=application.seed.plans.completed`; use the collection's **Overall Health** request to confirm `UP`, then **Read Harness Settings** to confirm the local profile. H2/schema/seed rows initialize automatically.
+
+To inspect the running database, open [the H2 console](http://localhost:8080/h2-console/) in your browser and connect with:
+
+- Driver Class: `org.h2.Driver`
+- JDBC URL: `jdbc:h2:mem:memberships;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=1000`
+- User Name: `sa`
+- Password: leave empty
+
+Use the application's JDBC URL rather than the console's prefilled example, so you inspect the same database. The application must remain running. The console is enabled in both default and `local` profiles; change the browser port if you override `server.port`. Disable it with `--spring.h2.console.enabled=false` when needed.
 
 On a new JVM the finite promo has **five** slots; other plans have no finite-capacity row. Inactive Legacy Plan is intentionally visible. There is no create-plan or inventory-reset request. To restore the entire local demo dataset, stop the application JVM and restart it with the same command. This also clears settings, purchases, claims, recovery work and caches. Changing settings alone does not reset business data.
 
